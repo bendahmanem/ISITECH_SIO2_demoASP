@@ -1,0 +1,201 @@
+@{
+    ViewData["Title"] = "MedManager - Accueil";
+}
+
+<style>
+    :root {
+        --medical-blue: #007bff;
+        --medical-green: #28a745;
+        --medical-red: #dc3545;
+        --medical-gray: #6c757d;
+    }
+    
+    .hero-section {
+        background: linear-gradient(135deg, var(--medical-blue) 0%, #764ba2 100%);
+        color: white;
+        padding: 4rem 0;
+        margin-bottom: 2rem;
+    }
+    
+    .feature-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: var(--medical-blue);
+    }
+</style>
+
+<!-- Section hero avec présentation -->
+<section class="hero-section rounded-3">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-4 mb-4">
+                    🏥 MedManager
+                </h1>
+                <p class="lead mb-4">Solution complète de gestion médicale pour Galaxy Swiss Bourdin</p>
+                <p class="mb-4">Optimisez la gestion des patients, médicaments et ordonnances avec notre plateforme moderne et sécurisée.</p>
+                <button class="btn btn-light btn-lg me-3">
+                    ▶️ Démarrer
+                </button>
+                <button class="btn btn-outline-light btn-lg">
+                    ℹ️ En savoir plus
+                </button>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="p-4 bg-white bg-opacity-10 rounded-3">
+                    <h3 class="mb-3">Statistiques temps réel</h3>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="stat-number text-white">1,247</div>
+                            <small>Patients actifs</small>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-number text-white">3,891</div>
+                            <small>Ordonnances</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Grid des fonctionnalités principales -->
+<section id="features" class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-5 mb-3">Modules principaux</h2>
+                <p class="lead text-muted">Gérez efficacement tous les aspects de votre pratique médicale</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <!-- Patients -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card feature-card shadow-sm border-0 h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="display-1 text-primary mb-3">
+                            👥
+                        </div>
+                        <h5 class="card-title mb-3">Gestion des Patients</h5>
+                        <p class="card-text text-muted mb-4">Dossiers complets, historique médical et suivi personnalisé pour chaque patient.</p>
+                        <a href="#" class="btn btn-primary">
+                            ➡️ Accéder
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Médicaments -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card feature-card shadow-sm border-0 h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="display-1 text-success mb-3">
+                            💊
+                        </div>
+                        <h5 class="card-title mb-3">Base Médicaments</h5>
+                        <p class="card-text text-muted mb-4">Catalogue complet avec interactions, posologies et contre-indications.</p>
+                        <a href="#" class="btn btn-success">
+                            ➡️ Explorer
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ordonnances -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card feature-card shadow-sm border-0 h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="display-1 text-warning mb-3">
+                            📋
+                        </div>
+                        <h5 class="card-title mb-3">Ordonnances</h5>
+                        <p class="card-text text-muted mb-4">Création, modification et export PDF d'ordonnances sécurisées.</p>
+                        <a href="#" class="btn btn-warning">
+                            ➡️ Créer
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistiques -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card feature-card shadow-sm border-0 h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="display-1 text-info mb-3">
+                            📊
+                        </div>
+                        <h5 class="card-title mb-3">Tableaux de bord</h5>
+                        <p class="card-text text-muted mb-4">Analytics avancés et rapports détaillés sur votre activité.</p>
+                        <a href="#" class="btn btn-info">
+                            ➡️ Analyser
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section statistiques -->
+<section class="py-5 bg-light rounded-3">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3">
+                <div class="stat-number">480</div>
+                <p class="text-muted">Visiteurs médicaux</p>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-number">1,247</div>
+                <p class="text-muted">Patients actifs</p>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-number">3,891</div>
+                <p class="text-muted">Ordonnances créées</p>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-number">156</div>
+                <p class="text-muted">Médicaments référencés</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Animation des cards au chargement
+    document.addEventListener('DOMContentLoaded', function() {
+        const cards = document.querySelectorAll('.feature-card');
+        cards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            
+            setTimeout(() => {
+                card.style.transition = 'all 0.6s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 150);
+        });
+    });
+
+    // Exemple d'interactivité avec les boutons
+    document.querySelectorAll('.btn').forEach(button => {
+        if (button.textContent.includes('Accéder') || button.textContent.includes('Explorer') || 
+            button.textContent.includes('Créer') || button.textContent.includes('Analyser')) {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const module = button.closest('.card').querySelector('.card-title').textContent;
+                alert(`Module ${module} en développement!`);
+            });
+        }
+    });
+</script>
