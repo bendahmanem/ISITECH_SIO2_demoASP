@@ -1,0 +1,81 @@
+@model demoASP.Models.Patient
+@{
+    ViewData["Title"] = "Créer un nouveau patient";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Nom" class="form-label"></label>
+                <input asp-for="Nom" class="form-control" placeholder="Entrez le nom de famille" />
+                <span asp-validation-for="Nom" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Prenom" class="form-label"></label>
+                <input asp-for="Prenom" class="form-control" placeholder="Entrez le prénom" />
+                <span asp-validation-for="Prenom" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="DateNaissance" class="form-label"></label>
+                <input asp-for="DateNaissance" type="date" class="form-control" />
+                <span asp-validation-for="DateNaissance" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" type="email" class="form-control" placeholder="exemple@email.com" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+                <div class="form-text">L'email doit être unique dans le système.</div>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Telephone" class="form-label"></label>
+                <input asp-for="Telephone" type="tel" class="form-control" placeholder="0123456789" />
+                <span asp-validation-for="Telephone" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-success me-2">
+                    <i class="bi bi-plus-circle"></i> Créer le patient
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Retour à la liste
+                </a>
+            </div>
+        </form>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-info">
+            <div class="card-header bg-info text-white">
+                <h5><i class="bi bi-info-circle"></i> Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Champs obligatoires:</strong></p>
+                <ul>
+                    <li>Nom (max 50 caractères)</li>
+                    <li>Prénom (max 50 caractères)</li>
+                    <li>Date de naissance</li>
+                </ul>
+                <p><strong>Champs optionnels:</strong></p>
+                <ul>
+                    <li>Email (max 100 caractères)</li>
+                    <li>Téléphone (max 20 caractères)</li>
+                </ul>
+                <p class="text-muted small">
+                    La date de création sera automatiquement définie lors de l'enregistrement.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

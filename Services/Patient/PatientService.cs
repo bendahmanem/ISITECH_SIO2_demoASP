@@ -14,14 +14,25 @@ public class PatientService : IPatientService
         _context = context;
     }
 
-    public Task<Patient> CreatePatientAsync(Patient patient)
+    public async Task<Patient> CreatePatientAsync(Patient patient)
     {
-        throw new NotImplementedException();
+        patient.DateCreation = DateTime.Now;
+        _context.Patients.Add(patient);
+        await _context.SaveChangesAsync();
+        return patient;
     }
 
-    public Task<bool> DeletePatientAsync(int id)
+    public async Task<bool> DeletePatientAsync(int id)
     {
-        throw new NotImplementedException();
+        var patient = await _context.Patients.FindAsync(id);
+        if (patient == null)
+        {
+            return false;
+        }
+
+        _context.Patients.Remove(patient);
+        await _context.SaveChangesAsync();
+        return true;
     }
 
     public Task<bool> ExistAsync(int id)
@@ -60,8 +71,21 @@ public class PatientService : IPatientService
             .ToListAsync();
     }
 
-    public Task<Patient?> UpdatePatientAsync(int id, Patient patient)
+    public async Task<Patient?> UpdatePatientAsync(int id, Patient patient)
     {
-        throw new NotImplementedException();
+        var existingPatient = await _context.Patients.FindAsync(id);
+        if (existingPatient == null)
+        {
+            return null;
+        }
+
+        existingPatient.Nom = patient.Nom;
+        existingPatient.Prenom = patient.Prenom;
+        existingPatient.DateNaissance = patient.DateNaissance;
+        existingPatient.Email = patient.Email;
+        existingPatient.Telephone = patient.Telephone;
+
+        await _context.SaveChangesAsync();
+        return existingPatient;
     }
 }

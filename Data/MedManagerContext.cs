@@ -28,12 +28,12 @@ public class MedManagerContext : DbContext
             entity.Property(e => e.Nom)
                 .HasColumnType("varchar(50)")
                 .HasCharSet("utf8mb4")
-                .HasCollation("utf8mb4_unicode_ci");
+                .UseCollation("utf8mb4_unicode_ci");
 
             entity.Property(e => e.Prenom)
                 .HasColumnType("varchar(50)")
                 .HasCharSet("utf8mb4")
-                .HasCollation("utf8mb4_unicode_ci");
+                .UseCollation("utf8mb4_unicode_ci");
 
             entity.Property(e => e.Email)
                 .HasColumnType("varchar(100)");

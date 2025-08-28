@@ -1,0 +1,57 @@
+@model demoASP.Models.Patient
+@{
+    ViewData["Title"] = "Supprimer le patient";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="alert alert-danger">
+    <h4><i class="bi bi-exclamation-triangle"></i> Attention</h4>
+    <p>Êtes-vous sûr de vouloir supprimer ce patient ? Cette action est irréversible.</p>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5>Informations du patient à supprimer</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">ID</dt>
+                    <dd class="col-sm-9">@Model.Id</dd>
+
+                    <dt class="col-sm-3">Nom complet</dt>
+                    <dd class="col-sm-9">@Model.NomComplet</dd>
+
+                    <dt class="col-sm-3">Email</dt>
+                    <dd class="col-sm-9">@(Model.Email ?? "N/A")</dd>
+
+                    <dt class="col-sm-3">Téléphone</dt>
+                    <dd class="col-sm-9">@(Model.Telephone ?? "N/A")</dd>
+
+                    <dt class="col-sm-3">Date de naissance</dt>
+                    <dd class="col-sm-9">@Model.DateNaissance.ToString("dd/MM/yyyy")</dd>
+
+                    <dt class="col-sm-3">Âge</dt>
+                    <dd class="col-sm-9">@Model.Age ans</dd>
+
+                    <dt class="col-sm-3">Date de création</dt>
+                    <dd class="col-sm-9">@Model.DateCreation.ToString("dd/MM/yyyy HH:mm")</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <form asp-action="DeleteConfirmed" method="post" class="d-inline">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger me-2" onclick="return confirm('Êtes-vous vraiment sûr de vouloir supprimer ce patient ?')">
+            <i class="bi bi-trash"></i> Confirmer la suppression
+        </button>
+    </form>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Annuler
+    </a>
+</div>

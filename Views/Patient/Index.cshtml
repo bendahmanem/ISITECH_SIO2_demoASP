@@ -15,7 +15,10 @@
         </form>
     </div>
     <div class="col-md-6 text-end">
-        <p class="text-muted">Max patients par page: @ViewData["MaxPatientsPerPage"]</p>
+        <a asp-action="Create" class="btn btn-success me-2">
+            <i class="bi bi-plus-circle"></i> Nouveau patient
+        </a>
+        <small class="text-muted">Max patients par page: @ViewData["MaxPatientsPerPage"]</small>
     </div>
 </div>
 
@@ -40,6 +43,7 @@
                     <th>Date de naissance</th>
                     <th>Âge</th>
                     <th>Date de création</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -53,6 +57,14 @@
                         <td>@patient.DateNaissance.ToString("dd/MM/yyyy")</td>
                         <td>@patient.Age ans</td>
                         <td>@patient.DateCreation.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@patient.Id" class="btn btn-sm btn-outline-primary me-1">
+                                <i class="bi bi-pencil"></i> Modifier
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@patient.Id" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i> Supprimer
+                            </a>
+                        </td>
                     </tr>
                 }
             </tbody>
